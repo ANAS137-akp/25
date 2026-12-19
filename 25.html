@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Twenty Five 25 | تيشيرت قطني بيسك</title>
+    <!-- خط تجوال العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات خفيفة -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #111827;       /* أسود فحمي أنيق */
+            --accent: #e11d48;        /* أحمر عصري لإبراز سعر 25 */
+            --accent-light: #ffe4e6;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --success: #10b981;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 100px; /* مساحة للشريط السفلي العائم */
+        }
+
+        /* الحاوية الرئيسية للجوال */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        /* الشريط العلوي والشعار */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .logo-badge {
+            background-color: var(--primary);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.1rem;
+            padding: 2px 8px;
+            border-radius: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+        }
+
+        .barcode-pill {
+            background-color: #f3f4f6;
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .barcode-pill:active {
+            transform: scale(0.95);
+            background-color: #e5e7eb;
+        }
+
+        /* قسم صورة المنتج */
+        .product-gallery {
+            position: relative;
+            width: 100%;
+            height: 410px;
+            background-color: #f1f5f9;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: opacity 0.3s ease;
+        }
+
+        .price-floating-badge {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .price-floating-badge .amount {
+            font-size: 1.7rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .price-floating-badge .currency {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .tag-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(17, 24, 39, 0.78);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* تفاصيل المنتج */
+        .product-details {
+            padding: 20px;
+        }
+
+        .title-row {
+            margin-bottom: 12px;
+        }
+
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .product-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            margin-left: 4px;
+        }
+
+        /* فواصل */
+        .divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 18px 0;
+        }
+
+        /* عناوين الأقسام */
+        .section-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .section-label .selected-value {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.88rem;
+        }
+
+        /* دوائر الألوان */
+        .colors-grid {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #d1d5db;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .color-btn.active {
+            border-color: var(--primary);
+            transform: scale(1.08);
+            box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--primary);
+        }
+
+        /* أزرار المقاسات */
+        .sizes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .size-btn {
+            padding: 12px 6px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-color);
+            background-color: #fff;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .size-btn .size-status {
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--success);
+        }
+
+        .size-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .size-btn.active .size-status {
+            color: #d1fae5;
+        }
+
+        .size-btn.out-of-stock {
+            background-color: #f3f4f6;
+            border-color: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+            opacity: 0.65;
+            position: relative;
+        }
+
+        .size-btn.out-of-stock .size-label {
+            text-decoration: line-through;
+        }
+
+        .size-btn.out-of-stock .size-status {
+            color: #ef4444;
+        }
+
+        /* بطاقة مواصفات القماش والغسيل */
+        .specs-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .spec-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .spec-text h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .spec-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* قسم البيع التكميلي (نسّقها مع) */
+        .cross-sell-section {
+            margin-top: 8px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-top: 6px solid #f1f5f9;
+        }
+
+        .cross-sell-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .cross-sell-header h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cross-sell-header span {
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 700;
+            background: var(--accent-light);
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .cross-sell-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .cross-sell-img {
+            width: 85px;
+            height: 95px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .cross-sell-info {
+            flex: 1;
+        }
+
+        .cross-sell-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .cross-sell-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .cross-sell-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cross-sell-price {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .btn-add-pair {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-add-pair.added {
+            background-color: var(--success);
+        }
+
+        /* الشريط السفلي العائم (ملخص الاختيار للكاشير) */
+        .sticky-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
+            z-index: 60;
+        }
+
+        .total-info .total-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .total-info .total-price {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s;
+        }
+
+        .cta-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* رسالة التنبيه المؤقتة (Toast) */
+        .toast {
+            position: fixed;
+            top: 75px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background-color: rgba(17, 24, 39, 0.92);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- الشريط العلوي -->
+    <header class="header">
+        <a href="#" class="logo">
+            <span class="logo-badge">25</span>
+            <span class="logo-text">Twenty Five</span>
+        </a>
+        <button class="barcode-pill" id="copyBarcodeBtn" title="نسخ رقم الباركود للكاشير">
+            <i class="fa-solid fa-barcode"></i>
+            <span id="barcodeText">#250894</span>
+        </button>
+    </header>
+
+    <!-- صورة المنتج الرئيسية -->
+    <div class="product-gallery">
+        <img 
+            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" 
+            alt="تيشيرت قطني بيسك - قصة عصرية" 
+            class="product-image" 
+            id="mainProductImg"
+        >
+        <div class="tag-badge">وصل حديثاً • قطن 100%</div>
+        <div class="price-floating-badge">
+            <span class="amount">25</span>
+            <span class="currency">ريال</span>
+        </div>
+    </div>
+
+    <!-- تفاصيل المنتج -->
+    <main class="product-details">
+        <div class="title-row">
+            <h1 class="product-title">تيشيرت قطني بيسك - قصة عصرية</h1>
+            <div class="product-subtitle">
+                <span><span class="status-dot"></span>متوفر في الفرع</span>
+                <span>•</span>
+                <span>مرجع: <strong>#250894</strong></span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- اختيار اللون -->
+        <div class="option-group">
+            <div class="section-label">
+                <span>الألوان المتوفرة:</span>
+                <span class="selected-value" id="selectedColorName">أبيض</span>
+            </div>
+            <div class="colors-grid">
+                <button class="color-btn active" style="background-color: #ffffff;" data-color="أبيض" aria-label="أبيض"></button>
+                <button class="color-btn" style="background-color: #111827;" data-color="أسود" aria-label="أسود"></button>
+                <button class="color-btn" style="background-color: #d6c7b2;" data-color="بيج" aria-label="بيج"></button>
+                <button class="color-btn" style="background-color: #1e3a8a;" data-color="كحلي" aria-label="كحلي"></button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- اختيار المقاس -->
+        <div class="option-group">
+            <div class="section-label">
+                <span>المقاسات المتوفرة في الفرع:</span>
+                <span class="selected-value" id="selectedSizeName">M</span>
+            </div>
+            <div class="sizes-grid">
+                <button class="size-btn" data-size="S">
+                    <span class="size-label">S</span>
+                    <span class="size-status">متوفر</span>
+                </button>
+                <button class="size-btn active" data-size="M">
+                    <span class="size-label">M</span>
+                    <span class="size-status">متوفر</span>
+                </button>
+                <button class="size-btn" data-size="L">
+                    <span class="size-label">L</span>
+                    <span class="size-status">متوفر</span>
+                </button>
+                <button class="size-btn out-of-stock" disabled data-size="XL">
+                    <span class="size-label">XL</span>
+                    <span class="size-status">نفدت الكمية</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- مواصفات القماش والغسيل -->
+        <div class="section-label">
+            <span>مواصفات القماش والعناية</span>
+        </div>
+        <div class="specs-card">
+            <div class="spec-item">
+                <div class="spec-icon">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+                <div class="spec-text">
+                    <h4>الخامة</h4>
+                    <p>قطن طبيعي 100% ناعم ومريح للصيف، يسمح بمرور الهواء.</p>
+                </div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-icon">
+                    <i class="fa-solid fa-soap"></i>
+                </div>
+                <div class="spec-text">
+                    <h4>إرشادات الغسيل</h4>
+                    <p>يُغسل بماء بارد (30 درجة)، يُكوى بحرارة منخفضة، ممنوع استخدام المبيضات.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- قسم البيع التكميلي (نسّقها مع) -->
+    <section class="cross-sell-section">
+        <div class="cross-sell-header">
+            <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i> نسّقها مع</h3>
+            <span>أكمل طقمك بـ 25 ر.س</span>
+        </div>
+
+        <div class="cross-sell-card">
+            <img 
+                src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=400&q=80" 
+                alt="بنطلون جينز كاجوال" 
+                class="cross-sell-img"
+            >
+            <div class="cross-sell-info">
+                <div class="cross-sell-title">بنطلون جينز كاجوال</div>
+                <div class="cross-sell-meta">باركود: #250912 • متوفر بالفرع</div>
+                <div class="cross-sell-bottom">
+                    <span class="cross-sell-price">25 ريال</span>
+                    <button class="btn-add-pair" id="addPairBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>إضافة للطقم</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-note">
+        © 2026 متجر تونتي فايف - Twenty Five • نموذج عرض تجريبي
+    </div>
+
+    <!-- الشريط السفلي العائم -->
+    <div class="sticky-bottom-bar">
+        <div class="total-info">
+            <div class="total-label" id="totalItemsLabel">الإجمالي (قطعة واحدة)</div>
+            <div class="total-price" id="totalPriceValue">25 ريال</div>
+        </div>
+        <button class="cta-btn" id="showCashierBtn">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>عرض الكود للكاشير</span>
+        </button>
+    </div>
+
+    <!-- رسالة تنبيه -->
+    <div class="toast" id="toastMsg">تم نسخ رقم الباركود #250894</div>
+</div>
+
+<script>
+    // المتغيرات الأساسية
+    let selectedColor = 'أبيض';
+    let selectedSize = 'M';
+    let pairAdded = false;
+    const basePrice = 25;
+    const pairPrice = 25;
+
+    // عناصر الواجهة
+    const colorBtns = document.querySelectorAll('.color-btn');
+    const selectedColorName = document.getElementById('selectedColorName');
+    const sizeBtns = document.querySelectorAll('.size-btn:not(.out-of-stock)');
+    const selectedSizeName = document.getElementById('selectedSizeName');
+    const copyBarcodeBtn = document.getElementById('copyBarcodeBtn');
+    const addPairBtn = document.getElementById('addPairBtn');
+    const totalPriceValue = document.getElementById('totalPriceValue');
+    const totalItemsLabel = document.getElementById('totalItemsLabel');
+    const showCashierBtn = document.getElementById('showCashierBtn');
+    const toastMsg = document.getElementById('toastMsg');
+
+    // دالة إظهار الإشعار السريع
+    function showToast(message) {
+        toastMsg.textContent = message;
+        toastMsg.classList.add('show');
+        setTimeout(() => {
+            toastMsg.classList.remove('show');
+        }, 2500);
+    }
+
+    // تفاعل اختيار الألوان
+    colorBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            colorBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedColor = btn.getAttribute('data-color');
+            selectedColorName.textContent = selectedColor;
+        });
+    });
+
+    // تفاعل اختيار المقاسات
+    sizeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            sizeBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSize = btn.getAttribute('data-size');
+            selectedSizeName.textContent = selectedSize;
+        });
+    });
+
+    // نسخ رقم الباركود
+    copyBarcodeBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('250894').catch(() => {});
+        showToast('تم نسخ رقم الباركود المرجعي: #250894');
+    });
+
+    // إضافة أو إزالة القطعة التكميلية (نسّقها مع)
+    addPairBtn.addEventListener('click', () => {
+        pairAdded = !pairAdded;
+        if (pairAdded) {
+            addPairBtn.classList.add('added');
+            addPairBtn.innerHTML = '<i class="fa-solid fa-check"></i><span>مضاف للطقم</span>';
+            totalPriceValue.textContent = (basePrice + pairPrice) + ' ريال';
+            totalItemsLabel.textContent = 'الإجمالي (قطعتان - طقم كامل)';
+            showToast('تمت إضافة البنطلون للطقم (الإجمالي 50 ريال)');
+        } else {
+            addPairBtn.classList.remove('added');
+            addPairBtn.innerHTML = '<i class="fa-solid fa-plus"></i><span>إضافة للطقم</span>';
+            totalPriceValue.textContent = basePrice + ' ريال';
+            totalItemsLabel.textContent = 'الإجمالي (قطعة واحدة)';
+        }
+    });
+
+    // زر عرض الملخص للكاشير
+    showCashierBtn.addEventListener('click', () => {
+        const itemsText = pairAdded 
+            ? `تيشيرت (#250894) لون ${selectedColor} مقاس ${selectedSize} + بنطلون جينز (#250912)`
+            : `تيشيرت (#250894) لون ${selectedColor} مقاس ${selectedSize}`;
+        alert(`ملخص الطلب للكاشير:\n\n${itemsText}\n\nالإجمالي: ${totalPriceValue.textContent}`);
+    });
+</script>
+
+</body>
+</html>
